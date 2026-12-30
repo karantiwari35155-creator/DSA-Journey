@@ -1,14 +1,16 @@
 class Solution {
-   public void moveZeroes(int[] nums) {
-    int snowballSize = 0;
+    public void moveZeroes(int[] nums) {
+    int slow = 0;
 
-    for (int i = 0; i < nums.length; i++) {
-        if (nums[i] == 0) {
-            snowballSize++;
-        } else if (snowballSize > 0) {
-            int temp = nums[i];
-            nums[i] = 0;
-            nums[i - snowballSize] = temp;
+    for (int fast = 0; fast < nums.length; fast++) {
+        if (nums[fast] != 0) {
+            // Avoid unnecessary self-swaps when slow == fast
+            if (slow != fast) {
+                int temp = nums[slow];
+                nums[slow] = nums[fast];
+                nums[fast] = temp;
+            }
+            slow++;
         }
     }
 }
