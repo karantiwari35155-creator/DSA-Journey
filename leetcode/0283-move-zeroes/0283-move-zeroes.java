@@ -1,18 +1,18 @@
 class Solution {
     public void moveZeroes(int[] nums) {
-    int slow = 0;
+        int insertPos = 0;
+        int n = nums.length;
 
-    for (int fast = 0; fast < nums.length; fast++) {
-        if (nums[fast] != 0) {
-            // Avoid unnecessary self-swaps when slow == fast
-            if (slow != fast) {
-                int temp = nums[slow];
-                nums[slow] = nums[fast];
-                nums[fast] = temp;
+        // 1. Shift all non-zero elements to the front (1 write per element)
+        for (int i = 0; i < n; i++) {
+            if (nums[i] != 0) {
+                nums[insertPos++] = nums[i];
             }
-            slow++;
+        }
+
+        // 2. Fill the rest of the array with 0s
+        while (insertPos < n) {
+            nums[insertPos++] = 0;
         }
     }
-}
-
 }
